@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- Estimation User Group -->
+        <record id="group_estimation_user" model="res.groups">
+            <field name="name">Estimation Projects / User</field>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Estimation Manager Group -->
+        <record id="group_estimation_manager" model="res.groups">
+            <field name="name">Estimation Projects / Manager</field>
+            <field name="implied_ids" eval="[(4, ref('group_estimation_user'))]"/>
+        </record>
+
+    </data>
+</odoo>

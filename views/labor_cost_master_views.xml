@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Labor Cost Master List View -->
+        <record id="view_labor_cost_master_list" model="ir.ui.view">
+            <field name="name">estimation.labor.cost.list</field>
+            <field name="model">estimation.labor.cost</field>
+            <field name="arch" type="xml">
+                <list string="Labor Cost Master" editable="top">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="hourly_rate" widget="monetary"/>
+                    <field name="currency_id" column_invisible="1"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Labor Cost Master Form View -->
+        <record id="view_labor_cost_master_form" model="ir.ui.view">
+            <field name="name">estimation.labor.cost.form</field>
+            <field name="model">estimation.labor.cost</field>
+            <field name="arch" type="xml">
+                <form string="Labor Cost">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="toggle_active" type="object" 
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button" 
+                                       options='{"terminology": "archive"}'/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="name"/>
+                            </group>
+                            <group>
+                                <field name="hourly_rate" widget="monetary"/>
+                                <field name="currency_id" invisible="1"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="description" placeholder="Add description..." nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Labor Cost Master Action -->
+        <record id="action_labor_cost_master" model="ir.actions.act_window">
+            <field name="name">Labor Cost Master</field>
+            <field name="res_model">estimation.labor.cost</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create Labor Cost Types
+                </p>
+                <p>
+                    Define labor types with hourly rates for your estimations.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

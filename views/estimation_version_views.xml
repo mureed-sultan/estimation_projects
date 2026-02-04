@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Estimation Version List View -->
+        <record id="view_estimation_version_list" model="ir.ui.view">
+            <field name="name">estimation.version.list</field>
+            <field name="model">estimation.version</field>
+            <field name="arch" type="xml">
+                <list string="Estimation Versions" decoration-bf="is_active==True">
+                    <field name="version_code" />
+                    <field name="project_id" />
+                    <field name="version_number" />
+                    <field name="is_active" widget="boolean_toggle" />
+                    <field name="material_total" widget="monetary" />
+                    <field name="labor_total" widget="monetary" />
+                    <field name="equipment_total" widget="monetary" />
+                    <field name="total_amount" widget="monetary" sum="Total" />
+                    <field name="state" widget="badge" />
+                    <field name="currency_id" column_invisible="1" />
+                    <button name="action_print_estimation" string="Print" type="object"
+                        icon="fa-print" class="btn-link" />
+                </list>
+            </field>
+        </record>
+
+        <!-- Estimation Version Form View -->
+        <record id="view_estimation_version_form" model="ir.ui.view">
+            <field name="name">estimation.version.form</field>
+            <field name="model">estimation.version</field>
+            <field name="arch" type="xml">
+                <form string="Estimation Version">
+                    <header>
+                        <button name="action_create_lines_from_categories"
+                            string="Update Estimation Lines"
+                            type="object" class="btn-secondary" invisible="state != 'draft'" />
+                        <button name="action_print_estimation" string="Print Estimation"
+                            type="object" class="oe_highlight" icon="fa-print" />
+                        <button name="action_submit" string="Submit" type="object"
+                            class="oe_highlight" invisible="state != 'draft'" />
+                        <button name="action_approve" string="Approve" type="object"
+                            class="oe_highlight" invisible="state != 'submitted'" />
+                        <button name="action_reset_to_draft" string="Reset to Draft"
+                            type="object" invisible="state == 'draft'" />
+                        <field name="state" widget="statusbar"
+                            statusbar_visible="draft,submitted,approved" />
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="version_code" readonly="1" />
+                            </h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="project_id" options="{'no_create': True}" />
+                                <field name="version_number" />
+                                <field name="is_active" />
+                            </group>
+                            <group>
+                                <field name="total_amount" widget="monetary"
+                                    class="oe_subtotal_footer_separator" />
+                                <field name="currency_id" invisible="1" />
+                                <field name="company_id" groups="base.group_multi_company"
+                                    invisible="1" />
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Estimation Lines" name="estimation_lines">
+                               <field name="estimation_line_ids" nolabel="1">
+    <list string="Estimation Lines" editable="bottom">
+        <field name="sequence" widget="handle"/>
+        <field name="budget_category_id" 
+               options="{'no_create': True, 'no_open': True}"/>
+        <field name="category_type" column_invisible="1"/>
+        <field name="description"/>
+        <field name="supplier_id" 
+               column_invisible="parent.state != 'draft'"
+               optional="show"/>
+        
+        <!-- Labor Fields -->
+        <field name="labor_cost_master_id" 
+               attrs="{'invisible': [('category_type', '!=', 'labor')]}"
+               optional="show"/>
+        <field name="hours" 
+               attrs="{'invisible': [('category_type', '!=', 'labor')]}"
+               optional="show"/>
+        <field name="labor_rate" widget="monetary" 
+               attrs="{'invisible': [('category_type', '!=', 'labor')]}"
+               optional="show"/>
+        
+        <!-- Material/Equipment Fields -->
+        <field name="product_id" 
+               attrs="{'invisible': [('category_type', '=', 'labor')]}"
+               optional="hide"/>
+        <field name="quantity" 
+               attrs="{'invisible': [('category_type', '=', 'labor')]}"/>
+        <field name="unit_cost" widget="monetary" 
+               attrs="{'invisible': [('category_type', '=', 'labor')]}"/>
+        
+        <field name="total_cost" widget="monetary" sum="Total"/>
+        <field name="currency_id" column_invisible="1"/>
+    </list>
+</field>
+
+                                <group class="oe_subtotal_footer oe_right" colspan="2">
+                                    <field name="material_total" widget="monetary"
+                                        class="oe_subtotal_footer_separator" />
+                                    <field name="labor_total" widget="monetary" />
+                                    <field name="equipment_total" widget="monetary" />
+                                    <field name="subcontracting_total" widget="monetary" />
+                                    <field name="sundry_total" widget="monetary" />
+                                    <div class="oe_subtotal_footer_separator oe_inline">
+                                        <label for="total_amount" string="Total Amount" />
+                                        <field name="total_amount" nolabel="1"
+                                            class="oe_subtotal_footer_separator" widget="monetary" />
+                                    </div>
+                                </group>
+                            </page>
+
+                            <page string="Notes" name="notes">
+                                <field name="notes" placeholder="Add version notes here..."
+                                    nolabel="1" />
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <chatter />
+                </form>
+            </field>
+        </record>
+
+        <!-- Estimation Version Search View -->
+        <record id="view_estimation_version_search" model="ir.ui.view">
+            <field name="name">estimation.version.search</field>
+            <field name="model">estimation.version</field>
+            <field name="arch" type="xml">
+                <search string="Search Estimation Versions">
+                    <field name="version_code" />
+                    <field name="project_id" />
+                    <filter string="Active Versions" name="active_versions"
+                        domain="[('is_active','=',True)]" />
+                    <filter string="Draft" name="draft" domain="[('state','=','draft')]" />
+                    <filter string="Submitted" name="submitted" domain="[('state','=','submitted')]" />
+                    <filter string="Approved" name="approved" domain="[('state','=','approved')]" />
+                </search>
+            </field>
+        </record>
+
+        <!-- Estimation Version Action -->
+        <record id="action_estimation_version" model="ir.actions.act_window">
+            <field name="name">Estimation Versions</field>
+            <field name="res_model">estimation.version</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_active_versions': 1}</field>
+        </record>
+
+    </data>
+</odoo>

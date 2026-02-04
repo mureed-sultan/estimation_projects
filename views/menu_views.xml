@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Main Menu -->
+        <menuitem id="menu_estimation_root" 
+                  name="Estimation" 
+                  sequence="10"
+                  web_icon="estimation_projects,static/description/icon.png"/>
+
+        <!-- Projects Menu -->
+        <menuitem id="menu_estimation_projects" 
+                  name="Projects" 
+                  parent="menu_estimation_root" 
+                  sequence="10"/>
+
+        <menuitem id="menu_estimation_project_list" 
+                  name="Estimation Projects" 
+                  parent="menu_estimation_projects" 
+                  action="action_estimation_project" 
+                  sequence="10"/>
+
+        <menuitem id="menu_estimation_version_list" 
+                  name="Estimation Versions" 
+                  parent="menu_estimation_projects" 
+                  action="action_estimation_version" 
+                  sequence="20"/>
+
+        <!-- Configuration Menu -->
+        <menuitem id="menu_estimation_configuration" 
+                  name="Configuration" 
+                  parent="menu_estimation_root" 
+                  sequence="90"
+                  groups="estimation_projects.group_estimation_manager"/>
+
+        <menuitem id="menu_budget_categories" 
+                  name="Budget Categories" 
+                  parent="menu_estimation_configuration" 
+                  action="action_budget_category" 
+                  sequence="10"/>
+
+        <menuitem id="menu_labor_cost_master" 
+                  name="Labor Cost Master" 
+                  parent="menu_estimation_configuration" 
+                  action="action_labor_cost_master" 
+                  sequence="20"/>
+
+        <menuitem id="menu_estimation_settings" 
+                  name="Settings" 
+                  parent="menu_estimation_configuration" 
+                  action="action_estimation_config" 
+                  sequence="90"/>
+
+    </data>
+</odoo>

@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <template id="report_estimation_document">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <!-- Header -->
+                            <div class="row mt-4">
+                                <div class="col-6">
+                                    <h2>
+                                        <span>Estimation Printout</span>
+                                    </h2>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <img t-if="o.company_id.logo" 
+                                         t-att-src="image_data_uri(o.company_id.logo)" 
+                                         style="max-height: 80px;" 
+                                         alt="Company Logo"/>
+                                </div>
+                            </div>
+
+                            <div class="row mt-4 mb-4">
+                                <div class="col-6">
+                                    <strong>Estimation Information</strong>
+                                    <div>
+                                        <strong>Version:</strong> <span t-field="o.version_code"/>
+                                    </div>
+                                    <div>
+                                        <strong>Project:</strong> <span t-field="o.project_id.name"/>
+                                    </div>
+                                    <div>
+                                        <strong>Project Code:</strong> <span t-field="o.project_id.code"/>
+                                    </div>
+                                    <div t-if="o.project_id.subject">
+                                        <strong>Subject:</strong> <span t-field="o.project_id.subject"/>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Customer Details</strong>
+                                    <div t-if="o.project_id.customer_id">
+                                        <div><span t-field="o.project_id.customer_id.name"/></div>
+                                        <div t-if="o.project_id.customer_id.street">
+                                            <span t-field="o.project_id.customer_id.street"/>
+                                        </div>
+                                        <div t-if="o.project_id.customer_id.street2">
+                                            <span t-field="o.project_id.customer_id.street2"/>
+                                        </div>
+                                        <div>
+                                            <span t-if="o.project_id.customer_id.city" t-field="o.project_id.customer_id.city"/>
+                                            <span t-if="o.project_id.customer_id.state_id" t-field="o.project_id.customer_id.state_id.name"/>
+                                            <span t-if="o.project_id.customer_id.zip" t-field="o.project_id.customer_id.zip"/>
+                                        </div>
+                                        <div t-if="o.project_id.customer_id.country_id">
+                                            <span t-field="o.project_id.customer_id.country_id.name"/>
+                                        </div>
+                                    </div>
+                                    <div class="mt-2">
+                                        <strong>Assigned to:</strong> <span t-field="o.project_id.assigned_to.name"/>
+                                    </div>
+                                    <div t-if="o.project_id.expiry_date">
+                                        <strong>Valid Until:</strong> <span t-field="o.project_id.expiry_date"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Estimation Lines -->
+                            <h4 class="mt-4 mb-3">Estimate Lines</h4>
+                            
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr style="background-color: #875A7B; color: white;">
+                                        <th>Category</th>
+                                        <th>Supplier</th>
+                                        <th>Description</th>
+                                        <th class="text-end">Quantity</th>
+                                        <th class="text-end">Unit Cost</th>
+                                        <th class="text-end">Cost</th>
+                                        <th class="text-end">Proposed Budget</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-set="current_category" t-value="None"/>
+                                    <t t-foreach="o.estimation_line_ids.sorted(key=lambda l: (l.budget_category_id.sequence, l.sequence))" t-as="line">
+                                        <!-- Category Header -->
+                                        <t t-if="current_category != line.budget_category_id">
+                                            <t t-set="current_category" t-value="line.budget_category_id"/>
+                                            <t t-set="category_lines" t-value="o.estimation_line_ids.filtered(lambda l: l.budget_category_id == current_category)"/>
+                                            <t t-set="category_total" t-value="sum(category_lines.mapped('total_cost'))"/>
+                                            <tr style="background-color: #f5f5f5; font-weight: bold;">
+                                                <td colspan="5">
+                                                    <span t-field="current_category.name"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <span t-esc="category_total" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                </td>
+                                                <td class="text-end">
+                                                    <span t-esc="category_total" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                        
+                                        <!-- Line Details -->
+                                        <tr>
+                                            <td>
+                                                <span t-field="line.budget_category_id.code"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="line.supplier_id.name"/>
+                                            </td>
+                                            <td>
+                                                <span t-field="line.description"/>
+                                                <t t-if="line.category_type == 'labor' and line.hours">
+                                                    <br/>
+                                                    <small class="text-muted">
+                                                        <span t-field="line.hours"/> hours @ 
+                                                        <span t-field="line.labor_rate" t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/>/hr
+                                                    </small>
+                                                </t>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-if="line.category_type != 'labor'" t-field="line.quantity"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-if="line.category_type != 'labor'" t-field="line.unit_cost" 
+                                                      t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-field="line.total_cost" 
+                                                      t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/>
+                                            </td>
+                                            <td class="text-end">
+                                                <span t-field="line.total_cost" 
+                                                      t-options="{'widget': 'monetary', 'display_currency': line.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+
+                            <!-- Summary -->
+                            <div class="row mt-4">
+                                <div class="col-6">
+                                    <p>Get a detailed breakdown of the estimation posted to an app</p>
+                                </div>
+                                <div class="col-6">
+                                    <table class="table table-sm">
+                                        <tr t-if="o.material_total">
+                                            <td class="text-end"><strong>Material Total:</strong></td>
+                                            <td class="text-end">
+                                                <span t-field="o.material_total" 
+                                                      t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                        <tr t-if="o.labor_total">
+                                            <td class="text-end"><strong>Labor Total:</strong></td>
+                                            <td class="text-end">
+                                                <span t-field="o.labor_total" 
+                                                      t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                        <tr t-if="o.equipment_total">
+                                            <td class="text-end"><strong>Equipment Total:</strong></td>
+                                            <td class="text-end">
+                                                <span t-field="o.equipment_total" 
+                                                      t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                        <tr t-if="o.subcontracting_total">
+                                            <td class="text-end"><strong>Subcontracting Total:</strong></td>
+                                            <td class="text-end">
+                                                <span t-field="o.subcontracting_total" 
+                                                      t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                        <tr t-if="o.sundry_total">
+                                            <td class="text-end"><strong>Sundry Total:</strong></td>
+                                            <td class="text-end">
+                                                <span t-field="o.sundry_total" 
+                                                      t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                        <tr style="border-top: 2px solid #875A7B; font-size: 1.2em; font-weight: bold;">
+                                            <td class="text-end">Total QAR</td>
+                                            <td class="text-end">
+                                                <span t-field="o.total_amount" 
+                                                      t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Footer -->
+                            <div class="row mt-5">
+                                <div class="col-6">
+                                    <p>
+                                        <strong>Prepared by:</strong><br/>
+                                        <span t-field="o.project_id.assigned_to.name"/><br/>
+                                        <span t-if="o.project_id.assigned_to.email" t-field="o.project_id.assigned_to.email"/>
+                                    </p>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <p>
+                                        <strong>Date:</strong> <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d')"/><br/>
+                                        <t t-if="o.company_id.phone">
+                                            <strong>Phone:</strong> <span t-field="o.company_id.phone"/><br/>
+                                        </t>
+                                        <t t-if="o.company_id.email">
+                                            <strong>Email:</strong> <span t-field="o.company_id.email"/>
+                                        </t>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

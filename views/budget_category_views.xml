@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Budget Category List View -->
+        <record id="view_budget_category_list" model="ir.ui.view">
+            <field name="name">estimation.budget.category.list</field>
+            <field name="model">estimation.budget.category</field>
+            <field name="arch" type="xml">
+                <list string="Budget Categories" editable="top">
+                    <field name="sequence" widget="handle"/>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="category_type"/>
+                    <field name="percentage"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Budget Category Form View -->
+        <record id="view_budget_category_form" model="ir.ui.view">
+            <field name="name">estimation.budget.category.form</field>
+            <field name="model">estimation.budget.category</field>
+            <field name="arch" type="xml">
+                <form string="Budget Category">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="toggle_active" type="object" 
+                                    class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button" 
+                                       options='{"terminology": "archive"}'/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="code"/>
+                                <field name="name"/>
+                                <field name="category_type"/>
+                            </group>
+                            <group>
+                                <field name="sequence"/>
+                                <field name="percentage"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="description" placeholder="Add description..." nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- Budget Category Action -->
+        <record id="action_budget_category" model="ir.actions.act_window">
+            <field name="name">Budget Categories</field>
+            <field name="res_model">estimation.budget.category</field>
+            <field name="view_mode">list,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create Budget Categories
+                </p>
+                <p>
+                    Define budget categories for your estimation projects.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

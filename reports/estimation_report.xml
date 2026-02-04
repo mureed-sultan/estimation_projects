@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Estimation Report -->
+        <record id="action_report_estimation" model="ir.actions.report">
+            <field name="name">Estimation Printout</field>
+            <field name="model">estimation.version</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">estimation_projects.report_estimation_document</field>
+            <field name="report_file">estimation_projects.report_estimation_document</field>
+            <field name="binding_model_id" ref="model_estimation_version"/>
+            <field name="binding_type">report</field>
+            <field name="print_report_name">'Estimation - %s' % (object.version_code)</field>
+        </record>
+
+    </data>
+</odoo>

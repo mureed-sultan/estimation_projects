@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Estimation Line List View -->
+        <record id="view_estimation_line_list" model="ir.ui.view">
+            <field name="name">estimation.line.list</field>
+            <field name="model">estimation.line</field>
+            <field name="arch" type="xml">
+                <list string="Estimation Lines" editable="top">
+                    <field name="sequence" widget="handle"/>
+                    <field name="project_id"/>
+                    <field name="version_id"/>
+                    <field name="budget_category_id"/>
+                    <field name="category_type" column_invisible="1"/>
+                    <field name="description"/>
+                    <field name="quantity"/>
+                    <field name="unit_cost" widget="monetary"/>
+                    <field name="total_cost" widget="monetary" sum="Total"/>
+                    <field name="currency_id" column_invisible="1"/>
+                </list>
+            </field>
+        </record>
+
+        <!-- Estimation Line Form View -->
+        <record id="view_estimation_line_form" model="ir.ui.view">
+            <field name="name">estimation.line.form</field>
+            <field name="model">estimation.line</field>
+            <field name="arch" type="xml">
+                <form string="Estimation Line">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="version_id"/>
+                                <field name="project_id"/>
+                                <field name="budget_category_id"/>
+                                <field name="category_type" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="supplier_id"/>
+                                <field name="product_id" invisible="category_type == 'labor'"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="description" placeholder="Enter description..."/>
+                        </group>
+                        <group>
+                            <group string="Labor Costing" invisible="category_type != 'labor'">
+                                <field name="labor_cost_master_id"/>
+                                <field name="hours"/>
+                                <field name="labor_rate" widget="monetary"/>
+                            </group>
+                            <group string="Material/Equipment Costing" invisible="category_type == 'labor'">
+                                <field name="quantity"/>
+                                <field name="unit_cost" widget="monetary"/>
+                            </group>
+                            <group>
+                                <field name="total_cost" widget="monetary" class="oe_subtotal_footer_separator"/>
+                                <field name="currency_id" invisible="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="notes" placeholder="Add notes..." nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+    </data>
+</odoo>

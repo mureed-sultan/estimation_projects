@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Estimation Configuration Settings -->
+        <record id="view_estimation_config_settings" model="ir.ui.view">
+            <field name="name">res.config.settings.view.form.inherit.estimation</field>
+            <field name="model">res.config.settings</field>
+            <field name="priority" eval="95"/>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//form" position="inside">
+                    <app string="Estimation Projects" name="estimation_projects">
+                        <block title="Estimation Settings">
+                            <setting>
+                                <label for="default_estimation_validity_days"/>
+                                <div class="text-muted">
+                                    Default number of days for estimation validity
+                                </div>
+                                <div class="content-group">
+                                    <div class="row mt16">
+                                        <label for="default_estimation_validity_days" 
+                                               class="col-3 o_light_label"/>
+                                        <field name="default_estimation_validity_days" class="col-2"/>
+                                        <span class="col-1">days</span>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting>
+                                <label for="auto_create_category_lines"/>
+                                <div class="text-muted">
+                                    Automatically create estimation lines from budget categories
+                                </div>
+                                <div class="content-group">
+                                    <div class="mt16">
+                                        <field name="auto_create_category_lines" class="oe_inline"/>
+                                    </div>
+                                </div>
+                            </setting>
+                            <setting>
+                                <label for="estimation_sequence_prefix"/>
+                                <div class="text-muted">
+                                    Prefix for estimation project sequence
+                                </div>
+                                <div class="content-group">
+                                    <div class="row mt16">
+                                        <label for="estimation_sequence_prefix" 
+                                               class="col-3 o_light_label"/>
+                                        <field name="estimation_sequence_prefix" class="col-3"/>
+                                    </div>
+                                </div>
+                            </setting>
+                        </block>
+                    </app>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Estimation Settings Action -->
+        <record id="action_estimation_config" model="ir.actions.act_window">
+            <field name="name">Settings</field>
+            <field name="res_model">res.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+            <field name="context">{'module': 'estimation_projects'}</field>
+        </record>
+
+    </data>
+</odoo>

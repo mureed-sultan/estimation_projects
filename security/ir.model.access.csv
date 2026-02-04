@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_estimation_project_user,estimation.project.user,model_estimation_project,group_estimation_user,1,1,1,1
+access_estimation_project_manager,estimation.project.manager,model_estimation_project,group_estimation_manager,1,1,1,1
+access_estimation_version_user,estimation.version.user,model_estimation_version,group_estimation_user,1,1,1,1
+access_estimation_version_manager,estimation.version.manager,model_estimation_version,group_estimation_manager,1,1,1,1
+access_estimation_line_user,estimation.line.user,model_estimation_line,group_estimation_user,1,1,1,1
+access_estimation_line_manager,estimation.line.manager,model_estimation_line,group_estimation_manager,1,1,1,1
+access_estimation_budget_category_user,estimation.budget.category.user,model_estimation_budget_category,group_estimation_user,1,0,0,0
+access_estimation_budget_category_manager,estimation.budget.category.manager,model_estimation_budget_category,group_estimation_manager,1,1,1,1
+access_estimation_labor_cost_user,estimation.labor.cost.user,model_estimation_labor_cost,group_estimation_user,1,0,0,0
+access_estimation_labor_cost_manager,estimation.labor.cost.manager,model_estimation_labor_cost,group_estimation_manager,1,1,1,1
